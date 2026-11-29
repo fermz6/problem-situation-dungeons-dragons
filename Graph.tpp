@@ -10,29 +10,34 @@ Date: November 2026
 #include <fstream>
 #include <sstream>
 
+// edge constructor
 template <typename T>
 Graph<T>::Edge::Edge(unsigned int value) {
     target = value;
     weight = 1;
 }
 
+// vertex constructor
 template <typename T>
 Graph<T>::Vertex::Vertex() : data(){
 }
 
+// graph constructor
 template <typename T>
 Graph<T>::Graph(){
-    vertices = nullptr;
     size = 0;
+    vertices = nullptr;
     visited = nullptr;
     previous = nullptr;
 }
 
+// graph destructor
 template <typename T>
 Graph<T>::~Graph(){
     erase();
 }
 
+// creatig the graph with vertices, edges and previous arrays
 template <typename T>
 bool Graph<T>::createGraph(unsigned int nSize){
     if(nSize == 0)
@@ -62,6 +67,7 @@ bool Graph<T>::createGraph(unsigned int nSize){
     return true;
 }
 
+// inserts an edge that connects two vertices
 template <typename T>
 bool Graph<T>::insertEdge(unsigned int from, unsigned int to){
     if(from >= size || to >= size)
@@ -74,6 +80,7 @@ bool Graph<T>::insertEdge(unsigned int from, unsigned int to){
     return vertices[from].edges.insert(edge);
 }
 
+// removes a single edge between two vertices
 template <typename T>
 bool Graph<T>::removeEdge(unsigned int from, unsigned int to){
     if(from >= size || to >= size)
@@ -83,6 +90,7 @@ bool Graph<T>::removeEdge(unsigned int from, unsigned int to){
     return vertices[from].edges.remove(edge);
 }
 
+// deletes the elements in the memory
 template <typename T>
 void Graph<T>::erase(){
     delete [] vertices;
@@ -94,6 +102,7 @@ void Graph<T>::erase(){
     size = 0;
 }
 
+// sets all the arrays to initial state
 template <typename T>
 void Graph<T>::resetArrays(){
     if(!visited || !previous)
@@ -105,6 +114,7 @@ void Graph<T>::resetArrays(){
     }
 }
 
+// returns the size of the graph
 template <typename T>
 unsigned int Graph<T>::getSize(){
     return size;
@@ -153,36 +163,18 @@ bool Graph<T>::loadFile(const std::string &filename) {
     for (unsigned int from = 0; from < size; from++) {
         if (!std::getline(file, line)) {
             // add three because vertex zero starts on file line three
-            std::cout << "Missing line " << from + 3 << '\n';
+            cout << "missing line " << from + 3 << '\n';
             return false;
         }
 
         // read destinations from this line without entering the next one
-        std::stringstream readValue(line);
-        std::string value = "";
+        stringstream readValue(line);
+        int to = 0;
 
-        while (readValue >> value) {
-            bool valid = true;
-    
-            // check that every character is a digit
-            for (std::string::size_type i = 0; i < value.size(); i++) {
-                if (value[i] < '0' || value[i] > '9') {
-                    valid = false;
-                }
-            }
-    
-            if (!valid) {
-                std::cout << "Invalid destination on line " << from + 3 << '\n';
-                return false;
-            }
-    
-            // convert the validated text to a vertex number
-            int to = 0;
-            std::stringstream readNumber(value);
-    
-            if (!(readNumber >> to) || !insertEdge(from, to)) {
-                std::cout << "Invalid value or failed insertion on line "
-                     << from + 3 << '\n';
+        // insertEdge checks the vertex range and rejects repeated edges
+        while (readValue >> to) {
+            if (to < 0 || !insertEdge(from, to)) {
+                cout << "Invalid value or failed insertion on line " << from + 3 << '\n';
                 return false;
             }
         }
@@ -270,20 +262,13 @@ bool Graph<T>::buildPath(unsigned int start, unsigned int end, DoublyLinkedList<
         }
         if (!stack.pop()) {
             return false;
-        }
+        stack.pop();
     }
     return true;
 }
 
-template <typename T>
-T* Graph<T>::getValue(unsigned int position){
-    if(position >= size)
-        return nullptr;
-
-    return &vertices[position].data;
-}
-
-template <typename T>
+// sets data to an existing vertex
+template <typename T> 
 bool Graph<T>::setData(unsigned int position, const T &data){
     if(position >= size)
         return false;

@@ -11,10 +11,12 @@ Date: November 2026
 
 using namespace std;
 
+// constructor that initializes the position at 0
 Dungeon::Dungeon(){
     routePosition = 0;
 }
 
+// 
 bool Dungeon::loadMap(const std::string &filename){
     return map.loadFile(filename);
 }
@@ -29,8 +31,17 @@ bool Dungeon::createRoom(const Monster &monster){
         return false;
     }
 
+    unsigned int position = rooms.size();
+
     Room room(monster);
-    return rooms.insertAtEnd(room);
+    if(!rooms.insertAtEnd(room))
+        return false;
+    
+    if(!map.setData(position, rooms.getAt(position))){
+        rooms.removeAt(position);
+        return false;
+    }
+    return true;
 }
 
 // obtain the value inside a specific room
