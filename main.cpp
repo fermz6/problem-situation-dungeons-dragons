@@ -3,6 +3,10 @@ Description: Main already provided, puts the project together
 Authors:
     Fernanda Magaña Zapata A01663341
     Vanessa Jacqueline Troncoso Ortega A01663244
+Versions used:
+    Vanessa: DoublyLinkedList, Player, Catalog, HashTable, Stack
+    Fernanda: Monster, Room, Dungeon, AVLTree, Queue
+    Both members: Graph
 Date: November 2026
 */
 
