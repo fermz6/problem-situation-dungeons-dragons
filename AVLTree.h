@@ -18,7 +18,7 @@ private:
         Node *left;
         Node *right;
 
-        friend class <AVLTree>;
+        friend class AVLTree<T>;
 
     public:
         Node(T data);
