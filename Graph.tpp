@@ -1,5 +1,5 @@
 /*
-Description: Graph<T> implementation, using BSF that is connected to the logic of queue and stack
+Description: Graph<T> implementation, using BFS that is connected to the logic of queue and stack
 Authors:
     Fernanda Magaña Zapata A01663341
     Vanessa Jacqueline Troncoso Ortega A01663244
@@ -9,8 +9,6 @@ Date: November 2026
 #include "Graph.h"
 #include <fstream>
 #include <sstream>
-
-using namespace std;
 
 template <typename T>
 Graph<T>::Edge::Edge(unsigned int value) {
@@ -43,17 +41,17 @@ bool Graph<T>::createGraph(unsigned int nSize){
     erase(); // Avoid collisions if called twice
 
     // If vertices could not be created return error
-    vertices = new(nothrow) Vertex[nSize];
+    vertices = new(std::nothrow) Vertex[nSize];
     if(!vertices)
         return false;
     
-    visited = new(nothrow) bool[nSize];
+    visited = new(std::nothrow) bool[nSize];
     if(!visited){
         erase(); // Since vertices were already created
         return false;
     }
 
-    previous = new(nothrow) unsigned int[nSize];
+    previous = new(std::nothrow) unsigned int[nSize];
     if(!previous){
         erase(); // Vertices and visited already created
         return false;
@@ -92,7 +90,7 @@ void Graph<T>::erase(){
     delete [] previous;
     vertices = nullptr;
     visited = nullptr;
-    previous = nullptr; // USAR NONE????
+    previous = nullptr;
     size = 0;
 }
 
@@ -115,75 +113,75 @@ unsigned int Graph<T>::getSize(){
 // loads filename and returns whether the map was loaded successfully
 template <typename T>
 bool Graph<T>::loadFile(const std::string &filename) {
-    ifstream file;
+    std::ifstream file;
     file.open(filename);
 
-    string line = "";
+    std::string line = "";
 
     if (!file.is_open()) {
-        cout << "Could not open " << filename << '\n';
+        std::cout << "Could not open " << filename << '\n';
         return false;
     }
     
-    if (!getline(file, line) || line != "Graph") {
-        cout << "Missing or Invalid header on line 1\n";
+    if (!std::getline(file, line) || line != "Graph") {
+        std::cout << "Missing or Invalid header on line 1\n";
         return false;
     }
     
-    if (!getline(file, line)) {
-        cout << "No number of vertices on line 2\n";
+    if (!std::getline(file, line)) {
+        std::cout << "No number of vertices on line 2\n";
         return false;
     }
     
     // read the vertex count from the second line
     int nSize = 0;
-    stringstream readValue(line);
+    std::stringstream readValue(line);
 
     if (!(readValue >> nSize) || nSize <= 0) {
-        cout << "Invalid vertex count on line 2\n";
+        std::cout << "Invalid vertex count on line 2\n";
         return false;
     }
 
     // allocate the vertices and the arrays used by the Graph<T>
     if (!createGraph(nSize)) {
-        cout << "Could not create the Graph<T>\n";
+        std::cout << "Could not create the Graph<T>\n";
         erase();
         return false;
     }
 
     // each line contains the destinations of one vertex
     for (unsigned int from = 0; from < size; from++) {
-        if (!getline(file, line)) {
+        if (!std::getline(file, line)) {
             // add three because vertex zero starts on file line three
-            cout << "Missing line " << from + 3 << '\n';
+            std::cout << "Missing line " << from + 3 << '\n';
             return false;
         }
 
         // read destinations from this line without entering the next one
-        stringstream readValue(line);
-        string value = "";
+        std::stringstream readValue(line);
+        std::string value = "";
 
         while (readValue >> value) {
             bool valid = true;
     
             // check that every character is a digit
-            for (string::size_type i = 0; i < value.size(); i++) {
+            for (std::string::size_type i = 0; i < value.size(); i++) {
                 if (value[i] < '0' || value[i] > '9') {
                     valid = false;
                 }
             }
     
             if (!valid) {
-                cout << "Invalid destination on line " << from + 3 << '\n';
+                std::cout << "Invalid destination on line " << from + 3 << '\n';
                 return false;
             }
     
             // convert the validated text to a vertex number
             int to = 0;
-            stringstream readNumber(value);
+            std::stringstream readNumber(value);
     
             if (!(readNumber >> to) || !insertEdge(from, to)) {
-                cout << "Invalid value or failed insertion on line "
+                std::cout << "Invalid value or failed insertion on line "
                      << from + 3 << '\n';
                 return false;
             }
