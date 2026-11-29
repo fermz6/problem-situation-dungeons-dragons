@@ -9,7 +9,6 @@ Date: November 2026
 #pragma once
 #include "DoublyLinkedList.h"
 #include "Room.h"
-#include "Catalog.h"
 #include "Graph.h"
 
 class Dungeon {
