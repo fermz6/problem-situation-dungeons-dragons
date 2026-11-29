@@ -12,10 +12,14 @@ template <typename T>
 class Stack{
 private:
     class Node{
-        public:
-        Node(T nData);
+    private:
         T     data;
         Node    *next;
+
+        friend class Stack<T>;
+
+    public:
+        Node(T nData);
     };
     Node *top;
 
