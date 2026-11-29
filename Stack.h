@@ -13,8 +13,8 @@ class Stack{
 private:
     class Node{
     private:
-        T     data;
-        Node    *next;
+        T data;
+        Node *next;
 
         friend class Stack<T>;
 
