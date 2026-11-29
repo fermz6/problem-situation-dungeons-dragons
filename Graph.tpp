@@ -19,6 +19,10 @@ Graph<T>::Edge::Edge(unsigned int value) {
 }
 
 template <typename T>
+Graph<T>::Vertex::Vertex() : data(){
+}
+
+template <typename T>
 Graph<T>::Graph(){
     vertices = nullptr;
     size = 0;
@@ -258,4 +262,13 @@ T* Graph<T>::getValue(unsigned int position){
         return nullptr;
 
     return &vertices[position].data;
+}
+
+template <typename T>
+bool Graph<T>::setData(unsigned int position, const T &data){
+    if(position >= size)
+        return false;
+    
+    vertices[position].data = data;
+    return true;
 }
