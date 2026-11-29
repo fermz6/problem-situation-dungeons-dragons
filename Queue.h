@@ -12,10 +12,14 @@ template <typename T>
 class Queue{
 private:
     class Node{
-    public:
-        Node(T nData);
+    private:
         T data;
         Node *next;
+
+        friend class Queue<T>;
+
+    public:
+        Node(T nData);
     };
 
     Node *front;
