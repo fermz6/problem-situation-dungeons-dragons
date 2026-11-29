@@ -249,9 +249,12 @@ bool Graph<T>::buildPath(unsigned int start, unsigned int end, DoublyLinkedList<
             return false;
     
     while(!stack.isEmpty()){
-        if(!path.insert(*stack.getTop()))
+        if(!path.insert(*stack.getTop())) {
             return false;
-        stack.pop();
+        }
+        if (!stack.pop()) {
+            return false;
+        }
     }
     return true;
 }
