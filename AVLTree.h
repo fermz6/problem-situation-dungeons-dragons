@@ -12,11 +12,15 @@ template <typename T>
 class AVLTree {
 private: 
     class Node {
-    public:
+    private:
         T data;
         int height;
         Node *left;
         Node *right;
+
+        friend class <AVLTree>;
+
+    public:
         Node(T data);
     };
     Node *root;
