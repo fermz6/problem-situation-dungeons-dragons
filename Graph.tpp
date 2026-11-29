@@ -260,7 +260,7 @@ bool Graph<T>::buildPath(unsigned int start, unsigned int end, DoublyLinkedList<
         if(!path.insert(*stack.getTop())) {
             return false;
         }
-        if (!stack.pop()) {
+        if (!stack.pop())
             return false;
         stack.pop();
     }
