@@ -126,12 +126,12 @@ bool Graph<T>::loadFile(const std::string &filename) {
     }
     
     if (!getline(file, line) || line != "Graph") {
-        cout << "Missing or Invalid header\n";
+        cout << "Missing or Invalid header on line 1\n";
         return false;
     }
     
     if (!getline(file, line)) {
-        cout << "No number of vertices\n";
+        cout << "No number of vertices on line 2\n";
         return false;
     }
     
@@ -140,7 +140,7 @@ bool Graph<T>::loadFile(const std::string &filename) {
     stringstream readValue(line);
 
     if (!(readValue >> nSize) || nSize <= 0) {
-        cout << "Invalid vertex count\n";
+        cout << "Invalid vertex count on line 2\n";
         return false;
     }
 
@@ -155,18 +155,36 @@ bool Graph<T>::loadFile(const std::string &filename) {
     for (unsigned int from = 0; from < size; from++) {
         if (!getline(file, line)) {
             // add three because vertex zero starts on file line three
-            cout << "missing line " << from + 3 << '\n';
+            cout << "Missing line " << from + 3 << '\n';
             return false;
         }
 
         // read destinations from this line without entering the next one
         stringstream readValue(line);
-        int to = 0;
+        string value = "";
 
-        // insertEdge checks the vertex range and rejects repeated edges
-        while (readValue >> to) {
-            if (to < 0 || !insertEdge(from, to)) {
-                cout << "Invalid value or failed insertion on line " << from + 3 << '\n';
+        while (readValue >> value) {
+            bool valid = true;
+    
+            // check that every character is a digit
+            for (string::size_type i = 0; i < value.size(); i++) {
+                if (value[i] < '0' || value[i] > '9') {
+                    valid = false;
+                }
+            }
+    
+            if (!valid) {
+                cout << "Invalid destination on line " << from + 3 << '\n';
+                return false;
+            }
+    
+            // convert the validated text to a vertex number
+            int to = 0;
+            stringstream readNumber(value);
+    
+            if (!(readNumber >> to) || !insertEdge(from, to)) {
+                cout << "Invalid value or failed insertion on line "
+                     << from + 3 << '\n';
                 return false;
             }
         }
