@@ -41,12 +41,13 @@ bool Dungeon::createRoom(const Monster &monster){
     if(!map.setData(count, room)){
         return false;
     }
+    count++;
     return true;
 }
 
 // obtain the value inside a specific room
 Room* Dungeon::getRoom(int position){
-    if(position >= count || position <= 0)
+    if(position >= count || position < 0)
         return nullptr;
     return map.getData(position);
 }
