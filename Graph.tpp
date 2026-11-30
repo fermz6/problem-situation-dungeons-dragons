@@ -19,7 +19,7 @@ Graph<T>::Edge::Edge(unsigned int value) {
 
 // vertex constructor
 template <typename T>
-Graph<T>::Vertex::Vertex() : data(){
+Graph<T>::Vertex::Vertex() : data(){ // data() so we can initialize it without loosing generality
 }
 
 // graph constructor
