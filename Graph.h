@@ -50,7 +50,7 @@ public:
     Graph();
     ~Graph();
 
-    //Prevent copying 
+    //Prevent copying
     Graph(const Graph &) = delete;
     Graph &operator=(const Graph &) = delete;
 
@@ -64,6 +64,7 @@ public:
     bool BFSPath(unsigned int start, unsigned int end, DoublyLinkedList<unsigned int> &path);
     bool setData(unsigned int position, const T &data);
     T* getData(unsigned int position);
+    void print();
 };
 
 #include "Graph.tpp"

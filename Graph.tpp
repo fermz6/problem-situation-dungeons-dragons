@@ -278,3 +278,16 @@ T* Graph<T>::getData(unsigned int position){
         return nullptr;
     return &vertices[position].data;
 }
+
+// prints each vertex and its outgoing destinations
+template <typename T>
+void Graph<T>::print() {
+    for (unsigned int i = 0; i < size; i++) {
+        std::cout << i << ": ";
+        for (typename DoublyLinkedList<Edge>::Iterator it = vertices[i].edges.begin();
+            it != vertices[i].edges.end(); ++it) {
+            std::cout << " " << it->target;
+    }
+    std::cout << '\n';
+    }
+}

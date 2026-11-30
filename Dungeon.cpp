@@ -22,7 +22,14 @@ bool Dungeon::loadMap(const std::string &filename){
     route.clear();
     routePosition = 0;
     count = 0;
-    return map.loadFile(filename);
+
+    if (!map.loadFile(filename)) {
+        return false;
+    }
+
+    map.print();
+
+    return true;
 }
 
 // returns the quantity of vertices of the graph
