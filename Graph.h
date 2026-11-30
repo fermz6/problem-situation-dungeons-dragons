@@ -38,7 +38,7 @@ private:
         friend class Graph;
     };
 
-    Vertex *vertices; 
+    Vertex *vertices;
     unsigned int size;
     bool *visited;
     unsigned int *previous;
@@ -63,7 +63,7 @@ public:
     bool BFS(unsigned int start);
     bool BFSPath(unsigned int start, unsigned int end, DoublyLinkedList<unsigned int> &path);
     bool setData(unsigned int position, const T &data);
-    T* getData(unsigned int position); 
+    T* getData(unsigned int position);
 };
 
 #include "Graph.tpp"
