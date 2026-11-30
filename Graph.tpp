@@ -163,18 +163,18 @@ bool Graph<T>::loadFile(const std::string &filename) {
     for (unsigned int from = 0; from < size; from++) {
         if (!std::getline(file, line)) {
             // add three because vertex zero starts on file line three
-            cout << "missing line " << from + 3 << '\n';
+            std::cout << "missing line " << from + 3 << '\n';
             return false;
         }
 
         // read destinations from this line without entering the next one
-        stringstream readValue(line);
+        std::stringstream readValue(line);
         int to = 0;
 
         // insertEdge checks the vertex range and rejects repeated edges
         while (readValue >> to) {
             if (to < 0 || !insertEdge(from, to)) {
-                cout << "Invalid value or failed insertion on line " << from + 3 << '\n';
+                std::cout << "Invalid value or failed insertion on line " << from + 3 << '\n';
                 return false;
             }
         }
