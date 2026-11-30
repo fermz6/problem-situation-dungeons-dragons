@@ -14,10 +14,14 @@ using namespace std;
 // constructor that initializes the position at 0
 Dungeon::Dungeon(){
     routePosition = 0;
+    count = 0;
 }
 
 // loads the file that states the map connections
 bool Dungeon::loadMap(const std::string &filename){
+    route.clear();
+    routePosition = 0;
+    count = 0;
     return map.loadFile(filename);
 }
 
@@ -28,18 +32,13 @@ unsigned int Dungeon::getMapSize(){
 
 // create the rooms and insert monsters, if space in map
 bool Dungeon::createRoom(const Monster &monster){
-    if (rooms.size() >= map.getSize()) {
+    if (count >= map.getSize()) {
         return false;
     }
 
-    unsigned int position = rooms.size();
-
     Room room(monster);
-    if(!rooms.insertAtEnd(room))
-        return false;
     
-    if(!map.setData(position, rooms.getAt(position))){
-        rooms.removeAt(position);
+    if(!map.setData(count, room)){
         return false;
     }
     return true;
@@ -47,17 +46,20 @@ bool Dungeon::createRoom(const Monster &monster){
 
 // obtain the value inside a specific room
 Room* Dungeon::getRoom(int position){
-    return rooms.getAt(position);
+    if(position >= count || position <= 0)
+        return nullptr;
+    return map.getData(position);
 }
 
 // print the rooms
 void Dungeon::printRooms(){
-    for (int i = 0; i < map.getSize(); i++) {
-        Room *room = map.getAt(i);
+    for (int i = 0; i < count; i++) {
+        Room *room = map.getData(i);
 
-        if (room != nullptr) {
-            cout << "Room " << i << ": " << *room << '\n';
-        }
+        if (!room)
+            return;
+        
+        cout << "Room " << i << ": " << *room << endl;
     }
 }
 
@@ -95,7 +97,7 @@ Room* Dungeon::currentRouteRoom(){
 // printing the route from start to end divided by spaces
 void Dungeon::printRoute(){
     cout << "Route:";
-    for(unsigned int i = 0; i < route.size(); i++){
+    for(unsigned int i = 0; i < count; i++){
         unsigned int index = *route.getAt(i);
         cout << " " << index;
     }

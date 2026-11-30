@@ -17,11 +17,6 @@ Graph<T>::Edge::Edge(unsigned int value) {
     weight = 1;
 }
 
-// vertex constructor
-template <typename T>
-Graph<T>::Vertex::Vertex() : data(){ // data() so we can initialize it without loosing generality
-}
-
 // graph constructor
 template <typename T>
 Graph<T>::Graph(){
@@ -276,7 +271,10 @@ bool Graph<T>::setData(unsigned int position, const T &data){
     return true;
 }
 
-
-// get the data inside
+// return the data inside
 template <typename T>
-T
+T* Graph<T>::getData(unsigned int position){
+    if(position >= size)
+        return nullptr;
+    return &vertices[position].data;
+}

@@ -18,6 +18,7 @@ private:
     Graph<Room> map;
     DoublyLinkedList<unsigned int> route;
     unsigned int routePosition;
+    unsigned int count;
     
 public:
     Dungeon();

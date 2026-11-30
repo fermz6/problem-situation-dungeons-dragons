@@ -36,8 +36,6 @@ private:
         T data;
         DoublyLinkedList<Edge> edges; //Adjacency list
         friend class Graph;
-    public:
-        Vertex();
     };
 
     Vertex *vertices; 
@@ -65,6 +63,7 @@ public:
     bool BFS(unsigned int start);
     bool BFSPath(unsigned int start, unsigned int end, DoublyLinkedList<unsigned int> &path);
     bool setData(unsigned int position, const T &data);
+    T* getData(unsigned int position); 
 };
 
 #include "Graph.tpp"
