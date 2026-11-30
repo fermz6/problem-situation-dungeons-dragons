@@ -56,10 +56,9 @@ void Dungeon::printRooms(){
     for (int i = 0; i < count; i++) {
         Room *room = map.getData(i);
 
-        if (!room)
-            return;
-        
-        cout << "Room " << i << ": " << *room << endl;
+        while(room){
+            cout << "Room " << i << ": " << *room << endl;
+        }
     }
 }
 
