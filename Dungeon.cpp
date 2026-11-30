@@ -57,7 +57,7 @@ void Dungeon::printRooms(){
     for (int i = 0; i < count; i++) {
         Room *room = map.getData(i);
 
-        while(room){
+        if(room){
             cout << "Room " << i << ": " << *room << endl;
         }
     }
@@ -97,7 +97,7 @@ Room* Dungeon::currentRouteRoom(){
 // printing the route from start to end divided by spaces
 void Dungeon::printRoute(){
     cout << "Route:";
-    for(unsigned int i = 0; i < count; i++){
+    for(unsigned int i = 0; i < route.size(); i++){
         unsigned int index = *route.getAt(i);
         cout << " " << index;
     }
