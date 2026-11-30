@@ -6,7 +6,7 @@ Authors:
 Versions used:
     Vanessa: DoublyLinkedList, Player, Catalog, HashTable, Stack
     Fernanda: Monster, Room, Dungeon, AVLTree, Queue
-    Both members: Graph
+    Both members: Graph, new Dungeon functions
 Date: November 2026
 */
 

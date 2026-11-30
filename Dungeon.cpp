@@ -16,11 +16,12 @@ Dungeon::Dungeon(){
     routePosition = 0;
 }
 
-// 
+// loads the file that states the map connections
 bool Dungeon::loadMap(const std::string &filename){
     return map.loadFile(filename);
 }
 
+// returns the quantity of vertices of the graph
 unsigned int Dungeon::getMapSize(){
     return map.getSize();
 }
@@ -60,6 +61,7 @@ void Dungeon::printRooms(){
     }
 }
 
+// it obtains the shortest path through BFS
 bool Dungeon::traceRoute(unsigned int start, unsigned end){
     route.clear(); // No old routes
     routePosition = 0; // Start from origin
@@ -72,6 +74,7 @@ bool Dungeon::traceRoute(unsigned int start, unsigned end){
     return true;
 }
 
+// moves player to the next room in the route
 bool Dungeon::advanceRoute(){
     if(!(routePosition + 1 < route.size()))
         return false;
@@ -80,6 +83,7 @@ bool Dungeon::advanceRoute(){
     return true;
 }
 
+// obtains the room number player is at and gets the rooms
 Room* Dungeon::currentRouteRoom(){
     unsigned int *current = route.getAt(routePosition);
     if(!current)
@@ -88,8 +92,9 @@ Room* Dungeon::currentRouteRoom(){
     return getRoom(*current);
 }
 
+// printing the route from start to end divided by spaces
 void Dungeon::printRoute(){
-    cout << "Route: ";
+    cout << "Route:";
     for(unsigned int i = 0; i < route.size(); i++){
         unsigned int index = *route.getAt(i);
         cout << " " << index;

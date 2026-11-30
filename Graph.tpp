@@ -262,7 +262,6 @@ bool Graph<T>::buildPath(unsigned int start, unsigned int end, DoublyLinkedList<
         }
         if (!stack.pop())
             return false;
-        stack.pop();
     }
     return true;
 }
