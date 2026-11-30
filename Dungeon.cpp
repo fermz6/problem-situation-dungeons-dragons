@@ -52,8 +52,8 @@ Room* Dungeon::getRoom(int position){
 
 // print the rooms
 void Dungeon::printRooms(){
-    for (int i = 0; i < rooms.countElements(); i++) {
-        Room *room = rooms.getAt(i);
+    for (int i = 0; i < map.getSize(); i++) {
+        Room *room = map.getAt(i);
 
         if (room != nullptr) {
             cout << "Room " << i << ": " << *room << '\n';

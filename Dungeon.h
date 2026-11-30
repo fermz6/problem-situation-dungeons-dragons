@@ -1,8 +1,10 @@
 /*
 Description: Dungeon header, uses Doubly linked list to store the data creeated
-Version used:
+Original version used:
     Author: Fernanda Magaña Zapata
     ID: A01663341
+Updates:
+    Author: Fernanda Magaña Zapata & Vanessa Jacqueline Troncoso Ortega
 Date: November 2026
 */
 
@@ -13,8 +15,7 @@ Date: November 2026
 
 class Dungeon {
 private:
-    DoublyLinkedList<Room> rooms;
-    Graph<Room*> map;
+    Graph<Room> map;
     DoublyLinkedList<unsigned int> route;
     unsigned int routePosition;
     

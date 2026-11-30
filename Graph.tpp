@@ -275,3 +275,8 @@ bool Graph<T>::setData(unsigned int position, const T &data){
     vertices[position].data = data;
     return true;
 }
+
+
+// get the data inside
+template <typename T>
+T
