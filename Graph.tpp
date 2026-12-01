@@ -164,12 +164,29 @@ bool Graph<T>::loadFile(const std::string &filename) {
 
         // read destinations from this line without entering the next one
         std::stringstream readValue(line);
-        int to = 0;
+        std::string value = "";
 
-        // insertEdge checks the vertex range and rejects repeated edges
-        while (readValue >> to) {
-            if (to < 0 || !insertEdge(from, to)) {
-                std::cout << "Invalid value or failed insertion on line " << from + 3 << '\n';
+        while (readValue >> value) {
+            bool valid = true;
+        
+            // check that every character is a digit
+            for (std::string::size_type i = 0; i < value.size(); i++) {
+                if (value[i] < '0' || value[i] > '9') {
+                    valid = false;
+                }
+            }
+        
+            if (!valid) {
+                std::cout << "Invalid destination on line " << from + 3 << '\n';
+                return false;
+            }
+        
+            int to = 0;
+            std::stringstream readNumber(value);
+        
+            if (!(readNumber >> to) || !insertEdge(from, to)) {
+                std::cout << "Invalid value or failed insertion on line "
+                          << from + 3 << '\n';
                 return false;
             }
         }
